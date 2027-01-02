@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ISO 42001 tasks</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--text:#1d1d1b;--muted:#6b6a64;--line:#e6e3dc;--track:#ebe9e3;--accent:#2f6f4f;--accent-soft:#e2efe7;--late:#b42318;--late-soft:#fdecea;--soon:#8a5a00;--soon-soft:#fff3d4}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--text:#ecebe6;--muted:#a3a29b;--line:#2f2e2b;--track:#2f2e2b;--accent:#62b88d;--accent-soft:#1e3a2b;--late:#ff8f85;--late-soft:#3b1f1c;--soon:#f0c35a;--soon-soft:#3a3018}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:24px;line-height:1.2;margin:0}
+.sub{color:var(--muted);margin:4px 0 20px;font-size:13px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.summary-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pct{font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stats{display:flex;gap:6px 18px;flex-wrap:wrap;color:var(--muted);font-size:13.5px;margin-top:12px}
+.stats b{color:var(--text)}
+.stats .late b{color:var(--late)}
+.bar{height:10px;background:var(--track);border-radius:99px;overflow:hidden;margin-top:14px}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:99px;min-width:4px}
+.bar.small{height:6px;margin:8px 0 4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip .n{opacity:.65;margin-left:6px;font-variant-numeric:tabular-nums}
+.person{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px}
+.person-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.person h2{font-size:18px;margin:0}
+.count{color:var(--muted);font-size:13px;white-space:nowrap}
+ul{list-style:none;margin:0;padding:0}
+.task{padding:14px 0;border-top:1px solid var(--line)}
+.tasks .task:first-child{border-top:0}
+.task-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.task-title{font-weight:600}
+.info{margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:10px;font-size:13.5px}
+.info-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.steps{margin:4px 0 6px;padding-left:20px}
+.steps li{margin:2px 0}
+.done-when{margin:6px 0 0}
+.docs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.doc{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:2px 8px;font-size:12.5px;color:var(--muted);text-decoration:none}
+a.doc{color:var(--accent);border-color:var(--accent)}
+a.doc:hover{text-decoration:underline}
+.btn-undo{margin-left:auto;flex:none;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 10px;text-decoration:none}
+.btn-undo:hover{color:var(--text);border-color:var(--text)}
+.done-title{flex:1}
+.task-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:3px;font-size:12.5px;color:var(--muted)}
+.late .due{color:var(--late);font-weight:600}
+.soon .due{color:var(--soon);font-weight:600}
+.tag{border-radius:6px;padding:0 7px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tag.blocked{background:var(--late-soft);color:var(--late)}
+.btn{flex:none;border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:7px 14px;font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:hover,.btn:focus-visible{background:var(--accent);color:var(--card)}
+details.done{margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
+details.done summary{cursor:pointer;color:var(--muted);font-size:13px}
+.done-item{display:flex;gap:8px;padding:5px 0;font-size:14px;color:var(--muted)}
+.done-item .tick{color:var(--accent);font-weight:700}
+.when{font-size:12px;margin-left:4px}
+.empty{color:var(--muted);font-size:14px;margin:10px 0 0}
+footer{color:var(--muted);font-size:13px;margin-top:26px;line-height:1.6}
+footer ol{padding-left:18px;margin:6px 0 12px}
+@media (max-width:540px){.task-row{flex-direction:column;align-items:stretch;gap:8px}.btn{text-align:center}.pct{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>ISO 42001 tasks</h1>
+<p class="sub">Setoo&#39;s progress towards ISO/IEC 42001 certification. Managed by <b>Lovely</b>. Updated 2 Jan 2027, 12:25 IST.</p>
+
+<div class="summary">
+  <div class="summary-top"><span class="pct">3%</span><span><b>1 of 33</b> tasks done</span></div>
+  <div class="bar" role="progressbar" aria-valuenow="3" aria-valuemin="0" aria-valuemax="100" aria-label="Overall progress"><span style="width:3%"></span></div>
+  <div class="stats">
+    <span>Stage 1 audit in <b>30 days</b> (week of 1 Feb)</span>
+    <span class=""><b>0</b> late</span>
+    <span><b>13</b> due in the next 7 days</span>
+  </div>
+</div>
+
+<nav class="chips" aria-label="Show tasks for">
+<button class="chip" data-person="all" aria-pressed="true">Everyone</button>
+<button class="chip" data-person="Aditya" aria-pressed="false">Aditya<span class="n">0/2</span></button>
+<button class="chip" data-person="Girish" aria-pressed="false">Girish<span class="n">0/8</span></button>
+<button class="chip" data-person="Harish" aria-pressed="false">Harish<span class="n">0/4</span></button>
+<button class="chip" data-person="Lovely" aria-pressed="false">Lovely<span class="n">1/12</span></button>
+<button class="chip" data-person="Manjiri" aria-pressed="false">Manjiri<span class="n">0/4</span></button>
+<button class="chip" data-person="Naman" aria-pressed="false">Naman<span class="n">0/2</span></button>
+<button class="chip" data-person="Sanju" aria-pressed="false">Sanju<span class="n">0/7</span></button>
+</nav>
+
+<main>
+<section class="person" data-person="Aditya">
+  <div class="person-head"><h2>Aditya</h2><span class="count">0 of 2 done</span></div>
+  <div class="bar small" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Aditya progress"><span style="width:0%"></span></div>
+  <ul class="tasks"><li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Risk meeting for AI Labs</div>
+      <div class="task-meta"><span class="due">Due 6 Jan</span><span>With Girish</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/5" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Book a 45-minute meeting with Lovely.</li><li>Go through each AI Labs risk in the risk list: is it real, and is the score right?</li><li>Check the impact assessment: who could be harmed, and how?</li><li>Sign off the list at the end of the meeting.</li></ol>
+    <p class="done-when"><b>Done when:</b> AI Labs risks and impact assessment are checked and signed.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-09 Risk list</a><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-10 Impact assessments</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Test and double-check every AI release</div>
+      <div class="task-meta"><span class="due">Due 22 Jan</span><span>With Girish, Naman</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/25" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Before each AI release, run the test set and save the results.</li><li>A second person (Naman or Aditya) checks the results and approves.</li><li>Release only after that approval.</li></ol>
+    <p class="done-when"><b>Done when:</b> The next AI release has saved test results and two approvals.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-11 AI life cycle</a></div>
+  </div>
+</li></ul>
+  
+</section>
+<section class="person" data-person="Girish">
+  <div class="person-head"><h2>Girish</h2><span class="count">0 of 8 done</span></div>
+  <div class="bar small" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Girish progress"><span style="width:0%"></span></div>
+  <ul class="tasks"><li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Risk meeting for Agentic OS</div>
+      <div class="task-meta"><span class="due">Due 6 Jan</span><span>With Naman</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/3" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Book a 45-minute meeting with Lovely.</li><li>Go through each Agentic OS risk in the risk list: is it real, and is the score right?</li><li>Check the impact assessment: who could be harmed, and how?</li><li>Sign off the list at the end of the meeting.</li></ol>
+    <p class="done-when"><b>Done when:</b> Agentic OS risks and impact assessment are checked and signed.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-09 Risk list</a><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-10 Impact assessments</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Risk meeting for erp.20x</div>
+      <div class="task-meta"><span class="due">Due 6 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/4" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Book a 45-minute meeting with Lovely.</li><li>Go through each erp.20x risk in the risk list: is it real, and is the score right?</li><li>Check the impact assessment: who could be harmed, and how?</li><li>Sign off the list at the end of the meeting.</li></ol>
+    <p class="done-when"><b>Done when:</b> erp.20x risks and impact assessment are checked and signed.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-09 Risk list</a><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-10 Impact assessments</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Risk meeting for AI Labs</div>
+      <div class="task-meta"><span class="due">Due 6 Jan</span><span>With Aditya</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/5" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Book a 45-minute meeting with Lovely.</li><li>Go through each AI Labs risk in the risk list: is it real, and is the score right?</li><li>Check the impact assessment: who could be harmed, and how?</li><li>Sign off the list at the end of the meeting.</li></ol>
+    <p class="done-when"><b>Done when:</b> AI Labs risks and impact assessment are checked and signed.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-09 Risk list</a><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-10 Impact assessments</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Check three facts for the AI system list</div>
+      <div class="task-meta"><span class="due">Due 8 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/13" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Check which Render region erp.20x runs in.</li><li>Check which region the Google speech service uses for Agentic OS.</li><li>Check that our n8n licence allows company use.</li><li>Send the answers to Lovely.</li></ol>
+    <p class="done-when"><b>Done when:</b> The AI system list is updated with the answers.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-08 AI system list</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Switch Deepgram to its India server</div>
+      <div class="task-meta"><span class="due">Due 15 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/16" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Change the Deepgram address to api.in.deepgram.com.</li><li>Add mip_opt_out=true to every request, so Deepgram does not keep our audio for training.</li><li>Release the change and test it.</li></ol>
+    <p class="done-when"><b>Done when:</b> The change is live and tested.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-13 Suppliers</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Check our Gemini plan and Inception&#39;s Mercury model</div>
+      <div class="task-meta"><span class="due">Due 15 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/19" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Confirm we use Gemini on the paid plan (the free plan trains on our data).</li><li>Ask Inception if the Mercury API still works.</li><li>If it does not, remove it from our model list.</li></ol>
+    <p class="done-when"><b>Done when:</b> Answers are sent to Lovely and the model list is updated if needed.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-08 AI system list</a><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-13 Suppliers</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Make our voice and WhatsApp bots say they are AI</div>
+      <div class="task-meta"><span class="due">Due 22 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/24" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Add a line at the start of every call and chat, for example &quot;Hi, I am Setoo&#39;s AI assistant&quot;.</li><li>Release the change.</li><li>Test it on a real voice call and a WhatsApp chat.</li></ol>
+    <p class="done-when"><b>Done when:</b> Every conversation starts by saying it is AI.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-14 Responsible use</a><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-15 Communication and incidents</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Test and double-check every AI release</div>
+      <div class="task-meta"><span class="due">Due 22 Jan</span><span>With Naman, Aditya</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/25" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Before each AI release, run the test set and save the results.</li><li>A second person (Naman or Aditya) checks the results and approves.</li><li>Release only after that approval.</li></ol>
+    <p class="done-when"><b>Done when:</b> The next AI release has saved test results and two approvals.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-11 AI life cycle</a></div>
+  </div>
+</li></ul>
+  
+</section>
+<section class="person" data-person="Harish">
+  <div class="person-head"><h2>Harish</h2><span class="count">0 of 4 done</span></div>
+  <div class="bar small" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Harish progress"><span style="width:0%"></span></div>
+  <ul class="tasks"><li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Sign the AI policy and the AI goals</div>
+      <div class="task-meta"><span class="due">Due 8 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/11" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Read the AI policy and the AI goals (objectives).</li><li>Sign and date both.</li><li>Send the signed copies to Lovely.</li></ol>
+    <p class="done-when"><b>Done when:</b> Signed copies are on SharePoint.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-02 AI policy</a><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-06 AI goals (objectives)</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Approve the other documents</div>
+      <div class="task-meta"><span class="due">Due 8 Jan</span><span>With Sanju</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/12" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Read the final version of each document.</li><li>Add your name and the date as approver.</li><li>Tell Lovely when you are done.</li></ol>
+    <p class="done-when"><b>Done when:</b> Every document shows who approved it and when.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 All documents</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Internal audit (25 to 27 Jan)</div>
+      <div class="task-meta"><span class="due">Due 27 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/29" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>With the outside auditor, check each part of the AI management system against the documents.</li><li>Write down anything missing or wrong.</li><li>Share a short audit report.</li></ol>
+    <p class="done-when"><b>Done when:</b> The audit report is shared.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-17 Audit and review</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Management review meeting (29 Jan)</div>
+      <div class="task-meta"><span class="due">Due 29 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/31" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Meet with Sanju, Girish and Lovely.</li><li>Review risks, goals, audit results and incidents.</li><li>Agree on actions and sign the minutes.</li></ol>
+    <p class="done-when"><b>Done when:</b> The signed minutes are saved.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-17 Audit and review</a></div>
+  </div>
+</li></ul>
+  
+</section>
+<section class="person" data-person="Lovely">
+  <div class="person-head"><h2>Lovely</h2><span class="count">1 of 12 done</span></div>
+  <div class="bar small" role="progressbar" aria-valuenow="8" aria-valuemin="0" aria-valuemax="100" aria-label="Lovely progress"><span style="width:8%"></span></div>
+  <ul class="tasks"><li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Get everyone&#39;s comments on the documents</div>
+      <div class="task-meta"><span class="due">Due 6 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/2" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Remind each person to read the documents for their role.</li><li>Collect all comments in one place (SharePoint comments or email).</li><li>Keep a list of who has replied.</li></ol>
+    <p class="done-when"><b>Done when:</b> Everyone has sent comments or said &quot;no comments&quot;.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 All documents</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Update the risk list after the meetings</div>
+      <div class="task-meta"><span class="due">Due 6 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/6" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Change scores, and add or remove risks, based on the meeting notes.</li><li>Write who owns each risk and what the next step is.</li><li>Share the updated files with the team.</li></ol>
+    <p class="done-when"><b>Done when:</b> The risk list and impact assessments match what was agreed.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-09 Risk list</a><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-10 Impact assessments</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Fix the documents and make them final (version 1.0)</div>
+      <div class="task-meta"><span class="due">Due 8 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/10" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Make the changes from everyone&#39;s comments.</li><li>Change the version on each document to 1.0.</li><li>Upload the final files to SharePoint.</li></ol>
+    <p class="done-when"><b>Done when:</b> All 17 documents are version 1.0 on SharePoint.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 All documents</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Save the supplier data agreements (DPAs)</div>
+      <div class="task-meta"><span class="due">Due 15 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/17" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Download the data processing agreement (DPA) from OpenAI, Anthropic, AWS, ElevenLabs, Sarvam, Render and Microsoft.</li><li>Save each one in the Evidence folder.</li></ol>
+    <p class="done-when"><b>Done when:</b> All 7 agreements are saved.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-13 Suppliers</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Ask three suppliers for their data agreements</div>
+      <div class="task-meta"><span class="due">Due 15 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/18" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Email Deepgram, Qdrant and Utho and ask for their data processing agreement.</li><li>Also ask Utho for its ISO 27001 and SOC 2 reports.</li><li>Save the replies in the Evidence folder.</li></ol>
+    <p class="done-when"><b>Done when:</b> All replies are saved.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-13 Suppliers</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Give AI awareness training to all staff</div>
+      <div class="task-meta"><span class="due">Due 15 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/22" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Run a 30-minute session on the AI policy and safe AI use.</li><li>Write down who attended.</li><li>Run it again for anyone who missed it.</li></ol>
+    <p class="done-when"><b>Done when:</b> Every employee and contractor is on the attendance list.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-16 Skills and training</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Everyone rates their own AI skills</div>
+      <div class="task-meta"><span class="due">Due 15 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/23" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Send the skills sheet to everyone.</li><li>Each person rates their own skills.</li><li>Collect the completed sheets.</li></ol>
+    <p class="done-when"><b>Done when:</b> The skills sheet is complete for everyone.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-16 Skills and training</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Start keeping monthly records</div>
+      <div class="task-meta"><span class="due">Due 22 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/28" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Each month, write down the AI goal numbers, any incidents, and progress on risks.</li><li>Save them in the Evidence folder.</li></ol>
+    <p class="done-when"><b>Done when:</b> The first month of records is saved.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-06 AI goals (objectives)</a><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-17 Audit and review</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Fix what the internal audit found</div>
+      <div class="task-meta"><span class="due">Due 27 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/30" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>List every audit finding.</li><li>Give each finding an owner and a date.</li><li>Follow up until each one is fixed.</li></ol>
+    <p class="done-when"><b>Done when:</b> Every finding has an owner and a date.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-17 Audit and review</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Get all the proof ready for the auditor</div>
+      <div class="task-meta"><span class="due">Due 5 Feb</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/32" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Put all documents and records in one folder.</li><li>Make a simple index so the auditor can find things fast.</li><li>Check that nothing is missing.</li></ol>
+    <p class="done-when"><b>Done when:</b> The Evidence folder is ready and indexed.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 All documents</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Stage 1 audit</div>
+      <div class="task-meta"><span class="due">Due 5 Feb</span><span>With Manjiri</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/33" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Confirm the audit plan with the certification company.</li><li>Make sure the right people are free on the audit days.</li><li>Join the audit and write down any findings.</li></ol>
+    <p class="done-when"><b>Done when:</b> The Stage 1 report has no blocking findings.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 All documents</a></div>
+  </div>
+</li></ul>
+  <details class="done"><summary>Done (1)</summary><ul><li class="done-item"><span class="tick" aria-hidden="true">✓</span><span class="done-title">Share the AIMS documents and the plan with the team <span class="when">29 Dec</span></span><a class="btn-undo" href="https://github.com/lovely-setoo/iso42001-board/issues/1" target="_blank" rel="noopener" title="Opens the task on GitHub. Click Reopen issue.">Undo</a></li></ul></details>
+</section>
+<section class="person" data-person="Manjiri">
+  <div class="person-head"><h2>Manjiri</h2><span class="count">0 of 4 done</span></div>
+  <div class="bar small" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Manjiri progress"><span style="width:0%"></span></div>
+  <ul class="tasks"><li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Get price quotes from ISO 42001 certification companies</div>
+      <div class="task-meta"><span class="due">Due 6 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/9" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Contact 2 or 3 accredited certification companies.</li><li>Ask for the price and their earliest Stage 1 date (we want the week of 1 Feb).</li><li>Send a short comparison to Lovely and Harish.</li></ol>
+    <p class="done-when"><b>Done when:</b> Quotes are compared and one company is suggested.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-17 Audit and review</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Book the certification company and the Stage 1 audit</div>
+      <div class="task-meta"><span class="due">Due 15 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/20" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Sign the contract with the chosen company.</li><li>Book the Stage 1 audit for the week of 1 Feb.</li><li>Share the dates with the team.</li></ol>
+    <p class="done-when"><b>Done when:</b> The contract is signed and the audit dates are confirmed.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-17 Audit and review</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Book an outside auditor for our internal audit</div>
+      <div class="task-meta"><span class="due">Due 15 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/21" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Find an ISO 42001 auditor from outside Setoo.</li><li>They will check top management and the management review (clauses 5 and 9.3) on 25 to 27 Jan.</li><li>Sign the agreement.</li></ol>
+    <p class="done-when"><b>Done when:</b> The outside auditor is booked for 25 to 27 Jan.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-17 Audit and review</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Stage 1 audit</div>
+      <div class="task-meta"><span class="due">Due 5 Feb</span><span>With Lovely</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/33" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Confirm the audit plan with the certification company.</li><li>Make sure the right people are free on the audit days.</li><li>Join the audit and write down any findings.</li></ol>
+    <p class="done-when"><b>Done when:</b> The Stage 1 report has no blocking findings.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 All documents</a></div>
+  </div>
+</li></ul>
+  
+</section>
+<section class="person" data-person="Naman">
+  <div class="person-head"><h2>Naman</h2><span class="count">0 of 2 done</span></div>
+  <div class="bar small" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Naman progress"><span style="width:0%"></span></div>
+  <ul class="tasks"><li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Risk meeting for Agentic OS</div>
+      <div class="task-meta"><span class="due">Due 6 Jan</span><span>With Girish</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/3" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Book a 45-minute meeting with Lovely.</li><li>Go through each Agentic OS risk in the risk list: is it real, and is the score right?</li><li>Check the impact assessment: who could be harmed, and how?</li><li>Sign off the list at the end of the meeting.</li></ol>
+    <p class="done-when"><b>Done when:</b> Agentic OS risks and impact assessment are checked and signed.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-09 Risk list</a><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-10 Impact assessments</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Test and double-check every AI release</div>
+      <div class="task-meta"><span class="due">Due 22 Jan</span><span>With Girish, Aditya</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/25" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Before each AI release, run the test set and save the results.</li><li>A second person (Naman or Aditya) checks the results and approves.</li><li>Release only after that approval.</li></ol>
+    <p class="done-when"><b>Done when:</b> The next AI release has saved test results and two approvals.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-11 AI life cycle</a></div>
+  </div>
+</li></ul>
+  
+</section>
+<section class="person" data-person="Sanju">
+  <div class="person-head"><h2>Sanju</h2><span class="count">0 of 7 done</span></div>
+  <div class="bar small" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Sanju progress"><span style="width:0%"></span></div>
+  <ul class="tasks"><li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Make AI risk scoring match our ISO 27001 scoring</div>
+      <div class="task-meta"><span class="due">Due 6 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/7" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Open the ISO 27001 risk method.</li><li>Use the same scoring scale in the AI risk procedure.</li><li>Use the same document numbers and policy names.</li></ol>
+    <p class="done-when"><b>Done when:</b> Both systems score risk the same way and use the same names.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-04 Risk procedure</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Find our ISO 27001 certificate details</div>
+      <div class="task-meta"><span class="due">Due 6 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/8" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Find the ISO 27001 certificate (PDF).</li><li>Note the certifying company, certificate number, what it covers and the next audit date.</li><li>Save a copy in the Evidence folder.</li></ol>
+    <p class="done-when"><b>Done when:</b> The certificate copy is in the Evidence folder.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-01 Scope</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Approve the other documents</div>
+      <div class="task-meta"><span class="due">Due 8 Jan</span><span>With Harish</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/12" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Read the final version of each document.</li><li>Add your name and the date as approver.</li><li>Tell Lovely when you are done.</li></ol>
+    <p class="done-when"><b>Done when:</b> Every document shows who approved it and when.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 All documents</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Set up an email address and a form for AI concerns</div>
+      <div class="task-meta"><span class="due">Due 8 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/14" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Create the shared mailbox ai-concerns@setoo.co.</li><li>Create an anonymous Microsoft Form for reporting AI problems.</li><li>Send a test message to both and check they arrive.</li></ol>
+    <p class="done-when"><b>Done when:</b> The mailbox and the form both work.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-15 Communication and incidents</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Stop AI suppliers from training on our data</div>
+      <div class="task-meta"><span class="due">Due 15 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/15" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>ElevenLabs: Account &gt; Terms and Privacy &gt; Data use &gt; turn it off.</li><li>Inception: API settings &gt; turn off &quot;Improve the model for everyone&quot;.</li><li>Sarvam: turn off training in settings, and ask them to confirm by email.</li><li>Take screenshots of each setting.</li></ol>
+    <p class="done-when"><b>Done when:</b> Screenshots and Sarvam&#39;s email are in the Evidence folder.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-13 Suppliers</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Keep a log of what the AI agents do</div>
+      <div class="task-meta"><span class="due">Due 22 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/26" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Turn on logging for AI agent actions.</li><li>Keep the logs for as long as the policy says.</li><li>Check a sample of the logs once.</li></ol>
+    <p class="done-when"><b>Done when:</b> Logging is on and a sample has been checked.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-11 AI life cycle</a></div>
+  </div>
+</li>
+<li class="task ">
+  <div class="task-row">
+    <div class="task-text">
+      <div class="task-title">Finish the open ISO 27001 actions</div>
+      <div class="task-meta"><span class="due">Due 22 Jan</span></div>
+    </div>
+    <a class="btn" href="https://github.com/lovely-setoo/iso42001-board/issues/27" target="_blank" rel="noopener" title="Opens the task on GitHub. Add a note, then click Close issue.">I did this</a>
+  </div>
+  <div class="info">
+    <div class="info-label">What to do</div><ol class="steps"><li>Go through the open ISO 27001 action list.</li><li>Close each action, or write a plan with a date.</li><li>Share the status with Lovely.</li></ol>
+    <p class="done-when"><b>Done when:</b> Each action is closed or has an approved plan.</p>
+    <div class="docs"><a class="doc" href="https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A" target="_blank" rel="noopener">📄 AIMS-09 Risk list</a></div>
+  </div>
+</li></ul>
+  
+</section>
+</main>
+
+<footer>
+  <b>How to use this page</b>
+  <ol>
+    <li>Click your name at the top to see only your tasks. Bookmark it; it opens on your tasks next time.</li>
+    <li>Read <b>What to do</b> under each task. Open the 📄 document if one is linked, and update it there.</li>
+    <li>Finished? Click <b>I did this</b>. GitHub opens: sign in, write a short note or paste a link to the proof, then click <b>Close issue</b>.</li>
+    <li>Made a mistake? Open <b>Done</b> under your name, click <b>Undo</b>, then click <b>Reopen issue</b> on GitHub.</li>
+    <li>The page updates about a minute after any change.</li>
+  </ol>
+  To mark tasks done you need a GitHub account that Lovely has added to the project. Questions or a new task? Ask <b>Lovely</b>.
+</footer>
+</div>
+<script>
+(function () {
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.person'));
+  function show(name) {
+    var valid = sections.some(function (s) { return s.dataset.person === name; });
+    var pick = valid ? name : 'all';
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.person === pick)); });
+    sections.forEach(function (s) { s.hidden = pick !== 'all' && s.dataset.person !== pick; });
+    return pick;
+  }
+  function fromHash() { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } }
+  var saved = '';
+  try { saved = localStorage.getItem('aims-person') || ''; } catch (e) {}
+  show(fromHash() || saved);
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var pick = show(c.dataset.person);
+      try { localStorage.setItem('aims-person', pick === 'all' ? '' : pick); } catch (e) {}
+      history.replaceState(null, '', pick === 'all' ? location.pathname : '#' + encodeURIComponent(pick));
+    });
+  });
+  window.addEventListener('hashchange', function () { show(fromHash()); });
+})();
+</script>
+</body>
+</html>
